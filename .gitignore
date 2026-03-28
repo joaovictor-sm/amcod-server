@@ -1,0 +1,21 @@
+# Dependencies
+node_modules
+
+# Build
+dist
+
+# Environment
+.env
+seed.ts
+# Database
+drizzle
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# PDF
+test.pdf
