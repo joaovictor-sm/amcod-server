@@ -1,0 +1,110 @@
+@baseUrl = http://localhost:3333
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYWRtaW4iLCJzdWIiOiI0OTA2MDlhZC1iMDQ4LTQ3ZWUtODY1Zi1iMTY3ODA4YjhiM2EiLCJpYXQiOjE3NzQ3MTA0NzUsImV4cCI6MTc3NTMxNTI3NX0.lDlzc7HlFdOpTpaFhRlXhz4AL_WD9yFn-G00n5FYNJc
+@partituraId = ea1b8234-8f0e-4dcc-ac48-8cb59f25fc01
+@instrumentoId = f3e40037-2b22-406c-8c9a-177458fa3a44
+
+### Seed - Criar admin (deletar depois)
+## POST {{baseUrl}}/seed
+
+### Login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@amcod.com",
+  "password": "12345678"
+}
+
+### Register
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "name": "Usuário Teste",
+  "email": "usuario@teste.com",
+  "password": "123456"
+}
+
+### Listar partituras
+GET {{baseUrl}}/partituras
+Authorization: Bearer {{token}}
+
+### Listar partituras com filtro
+GET {{baseUrl}}/partituras?nome=clair
+Authorization: Bearer {{token}}
+
+### Buscar partitura por id
+GET {{baseUrl}}/partituras/{{partituraId}}
+Authorization: Bearer {{token}}
+
+### Ver PDF
+GET {{baseUrl}}/partituras/{{partituraId}}/pdf
+Authorization: Bearer {{token}}
+
+### Deletar partitura
+DELETE {{baseUrl}}/partituras/{{partituraId}}
+Authorization: Bearer {{token}}
+
+### Criar partitura
+POST {{baseUrl}}/partituras
+Authorization: Bearer {{token}}
+Content-Type: multipart/form-data; boundary=boundary
+
+--boundary
+Content-Disposition: form-data; name="nome"
+
+Clair de Lune
+--boundary
+Content-Disposition: form-data; name="compositor"
+
+Debussy
+--boundary
+Content-Disposition: form-data; name="instrumentoId"
+
+{{instrumentoId}}
+--boundary
+Content-Disposition: form-data; name="file"; filename="test.pdf"
+Content-Type: application/pdf
+
+< ./test.pdf
+--boundary--
+
+
+
+
+### Listar instrumentos
+GET {{baseUrl}}/instrumentos
+Authorization: Bearer {{token}}
+
+### Criar instrumento
+POST {{baseUrl}}/instrumentos
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nome": "Violão"
+}
+
+### Criar partitura com instrumentoNome novo
+POST {{baseUrl}}/partituras
+Authorization: Bearer {{token}}
+Content-Type: multipart/form-data; boundary=boundary
+
+--boundary
+Content-Disposition: form-data; name="nome"
+
+Summertime
+--boundary
+Content-Disposition: form-data; name="compositor"
+
+Gershwin
+--boundary
+Content-Disposition: form-data; name="instrumentoNome"
+
+Flauta
+--boundary
+Content-Disposition: form-data; name="file"; filename="test.pdf"
+Content-Type: application/pdf
+
+< ./test.pdf
+--boundary--
