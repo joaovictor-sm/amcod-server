@@ -1,0 +1,14 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: amcod
+      POSTGRES_PASSWORD: amcod
+      POSTGRES_DB: amcod
+    ports:
+      - "5432:5432"
+    volumes:
+      - amcod_pgdata:/var/lib/postgresql/data
+
+volumes:
+  amcod_pgdata:
