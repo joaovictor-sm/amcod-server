@@ -28,6 +28,10 @@ export async function getPartituras(app: FastifyInstance) {
               instrumentoId: z.string().uuid(),
               driveFileId: z.string(),
               createdAt: z.date(),
+              instrumento: z.object({
+                id: z.string().uuid(),
+                nome: z.string(),
+              }),
             }),
           ),
         },
