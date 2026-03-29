@@ -37,7 +37,10 @@ app.setValidatorCompiler(validatorCompiler)
 app.setSerializerCompiler(serializerCompiler)
 
 // Plugins
-app.register(cors, { origin: true })
+app.register(cors, {
+  origin: true,
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+})
 app.register(jwt, { secret: env.JWT_SECRET })
 app.register(multipart, {
   limits: { fileSize: 10 * 1024 * 1024 },
